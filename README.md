@@ -2,92 +2,111 @@
 
 ## About the Project
 
-**Emotion Classification & Sentiment Analysis from Text** is a Python-based
-Natural Language Processing (NLP) project. It takes a text sentence as
-input and analyzes it in two ways:
+**Emotion Classification & Sentiment Analysis from Text** is a Python-based Natural Language Processing (NLP) project that analyzes text and identifies the emotions and sentiment expressed in a sentence.
 
-1.  **Emotion classification** -- predicts the emotion expressed in the
-    text using a trained XGBoost machine-learning model.
-2.  **Sentiment analysis** -- identifies whether the text is Positive,
-    Negative, or Neutral using VADER and the NLTK Opinion Lexicon.
+The project performs two main tasks:
 
+1. **Emotion Classification:** Predicts the emotion expressed in the text using a trained XGBoost machine-learning model.
+2. **Sentiment Analysis:** Identifies whether the text is Positive, Negative, or Neutral using VADER and NLTK Opinion Lexicon.
 
 ## Objectives
 
--   Prepare and explore a text emotion dataset.
--   Clean text data for machine-learning tasks.
--   Train and evaluate emotion classification models.
--   Compare CountVectorizer and TF-IDF text representations.
--   Perform sentiment analysis with two lexicon-based methods.
--   Combine the predictions in a single interactive application.
--   Save trained model components for reuse.
+- Prepare and explore a text emotion dataset.
+- Clean and preprocess text data for machine learning.
+- Train and evaluate emotion classification models.
+- Compare CountVectorizer and TF-IDF text representations.
+- Perform sentiment analysis using two lexicon-based methods.
+- Combine emotion and sentiment predictions in one application.
+- Save trained models and other components for future use.
 
-## Tools and Libraries
+## Tools and Technologies
 
-  Tool / Library        Use
-  --------------------- ---------------------------------------------------
-  Python                Main programming language,
-  Google Colab          Development environment,
-  Pandas, NumPy         Data handling,
-  Scikit-learn          Text vectorization, model training and evaluation,
-  XGBoost               Emotion classification,
-  Random Forest         Comparison model,
-  NLTK                  VADER and Opinion Lexicon,
-  Matplotlib, Seaborn   Data visualization,
-  Pickle                Saving model objects.
+| Tool / Library | Purpose |
+|---|---|
+| Python | Main programming language |
+| Google Colab | Development environment |
+| Pandas | Data manipulation and analysis |
+| NumPy | Numerical operations |
+| Scikit-learn | Text vectorization, model training and evaluation |
+| XGBoost | Emotion classification |
+| Random Forest | Comparison model |
+| NLTK | VADER and Opinion Lexicon sentiment analysis |
+| Matplotlib | Data visualization |
+| Seaborn | Statistical visualization |
+| Pickle | Saving trained models |
 
 ## Project Methodology
 
-### 1. Dataset preparation
+### 1. Dataset Preparation
+- Downloaded the Combined Emotion Dataset from Kaggle.
+- Loaded the dataset using Pandas.
+- Inspected text and emotion-label columns.
+- Explored the dataset before preprocessing.
 
-The Combined Emotion Dataset was downloaded from Kaggle and loaded into
-a Pandas DataFrame. The dataset's text and emotion-label columns were
-inspected before preprocessing.
+### 2. Text Preprocessing
 
-### 2. Text preprocessing
+Cleaned the text data by:
+- Converting text into lowercase.
+- Removing URLs.
+- Removing special characters.
+- Removing extra spaces.
+- Handling empty and duplicate records.
 
-The text was cleaned by converting it to lowercase, removing URLs and
-unwanted characters, and handling empty or duplicate records.
+### 3. Emotion Classification
 
-### 3. Emotion classification
+Developed and compared two machine-learning models:
 
-Two model pipelines were developed:
+**Model 1: XGBoost + CountVectorizer**
+- Converts text into numerical word-count features.
+- Trains an XGBoost classifier.
+- Predicts emotions from input text.
 
--   **XGBoost with CountVectorizer**
--   **Random Forest with TF-IDF**
+**Model 2: Random Forest + TF-IDF**
+- Converts text into numerical TF-IDF features.
+- Trains a Random Forest classifier.
+- Compares its performance with XGBoost.
 
-The data was divided into training and testing sets. Models were
-evaluated using accuracy, precision, recall, F1-score, and confusion
-matrices.
+The models were evaluated using:
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Confusion Matrix
 
-### 4. Sentiment analysis
+### 4. Sentiment Analysis
 
--   **VADER:** uses sentiment scores to classify text as Positive,
-    Negative, or Neutral.
--   **Opinion Lexicon:** counts positive and negative words and assigns
-    a sentiment label based on the comparison.
+Two sentiment analysis techniques were implemented:
 
-### 5. Combined prediction
+**VADER Sentiment Analysis**
+- Analyzes text using sentiment scores.
+- Classifies text as Positive, Negative, or Neutral.
 
-The application accepts a sentence and displays its predicted emotion
-and the sentiment results from both methods.
+**NLTK Opinion Lexicon**
+- Identifies positive and negative words.
+- Counts positive and negative words.
+- Determines the overall sentiment based on word counts.
 
-## Observed Model Results
+### 5. Combined Prediction
 
-The following accuracy values were observed in the development run:
+The final system accepts a text sentence as input and displays:
+- Predicted emotion using XGBoost.
+- Sentiment result using VADER.
+- Sentiment result using Opinion Lexicon.
 
-  Model                         Accuracy
-  --------------------------- ----------
-  XGBoost + CountVectorizer       89.61%
-  Random Forest + TF-IDF          45.68%
+## Model Performance
 
-These results depend on the dataset, preprocessing, train/test split,
-and model settings. They should not be interpreted as guaranteed
-performance.
+The following accuracy values were observed during the development process:
 
-## Suggested Folder Structure
+| Machine Learning Model | Accuracy |
+|---|---:|
+| XGBoost + CountVectorizer | 89.61% |
+| Random Forest + TF-IDF | 45.68% |
 
-``` text
+*Note: Model accuracy may vary depending on dataset preparation, preprocessing, training configuration, and testing data.*
+
+## Project Folder Structure
+
+```text
 Emotion-Detection-and-Sentiment-Analysis/
 │
 ├── dataset/
@@ -111,57 +130,76 @@ Emotion-Detection-and-Sentiment-Analysis/
 └── README.md
 ```
 
+## Installation and Setup
 
-## Installation
+### 1. Clone the Repository
 
-Install the required libraries:
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
 
-``` bash
+### 2. Navigate to the Project Folder
+
+```bash
+cd Emotion-Detection-and-Sentiment-Analysis
+```
+
+### 3. Install Required Libraries
+
+```bash
 pip install -r requirements.txt
 ```
 
-For Google Colab, mount Google Drive if your dataset and project files
-are stored there:
+### 4. Google Colab Setup
 
-``` python
+If the dataset and project files are stored in Google Drive, mount your Drive:
+
+```python
 from google.colab import drive
 drive.mount('/content/drive')
 ```
 
-Download the dataset from its original Kaggle source, place it in the
-expected dataset folder, and update the notebook's file path and column
-names to match the downloaded CSV.
+### 5. Dataset Setup
 
-## Running the Application
+Download the Combined Emotion Dataset from Kaggle and place it in the dataset folder.
 
-Run the notebook cells in order:
+Update the dataset path and column names in the notebook according to the downloaded CSV file.
 
-1.  Install and import libraries.
-2.  Load and inspect the dataset.
-3.  Preprocess the text.
-4.  Train and evaluate the emotion models.
-5.  Run VADER and Opinion Lexicon.
-6.  Create the combined prediction function.
+## How to Run the Project
 
+Open the Jupyter Notebook in Google Colab and execute the cells in the following order:
 
-```
+1. Install and import required libraries.
+2. Load and explore the dataset.
+3. Clean and preprocess text data.
+4. Encode emotion labels.
+5. Apply CountVectorizer and TF-IDF.
+6. Split the dataset into training and testing sets.
+7. Train the XGBoost and Random Forest models.
+8. Evaluate and compare model performance.
+9. Perform VADER sentiment analysis.
+10. Perform NLTK Opinion Lexicon analysis.
+11. Run the combined emotion and sentiment prediction system.
+
 ## Future Scope
 
--   Improve Random Forest performance through feature and parameter
-    tuning.
--   Evaluate class-wise errors and address class imbalance where
-    appropriate.
--   Experiment with additional NLP and machine-learning models.
--   Deploy the interface as a persistent web application.
--   Add automated tests and further documentation.
+- Improve Random Forest model performance through hyperparameter tuning.
+- Experiment with additional machine-learning and deep-learning models.
+- Improve prediction accuracy.
+- Handle class imbalance where necessary.
+- Develop a web-based application for real-time predictions.
+- Deploy the project for practical use.
 
 ## Author
 
-**Smita Barman**\
-BCA Graduate \| AI/ML Learner
+**Smita Barman**
+
+BCA Graduate | AI/ML Learner
 
 ## Acknowledgements
 
-Thanks to the creators of the dataset and the open-source Python
-libraries used in this project. Please add the exact Kaggle dataset URL
-and follow its attribution and license requirements before publishing.
+- Kaggle for providing the dataset.
+- Python community for open-source libraries.
+- Scikit-learn and XGBoost documentation.
+- NLTK documentation for sentiment analysis tools.
+
