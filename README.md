@@ -26,15 +26,15 @@ input and analyzes it in two ways:
 
   Tool / Library        Use
   --------------------- ---------------------------------------------------
-  Python                Main programming language
-  Google Colab          Development environment
-  Pandas, NumPy         Data handling
-  Scikit-learn          Text vectorization, model training and evaluation
-  XGBoost               Emotion classification
-  Random Forest         Comparison model
-  NLTK                  VADER and Opinion Lexicon
-  Matplotlib, Seaborn   Data visualization
-  Pickle                Saving model objects
+  Python                Main programming language,
+  Google Colab          Development environment,
+  Pandas, NumPy         Data handling,
+  Scikit-learn          Text vectorization, model training and evaluation,
+  XGBoost               Emotion classification,
+  Random Forest         Comparison model,
+  NLTK                  VADER and Opinion Lexicon,
+  Matplotlib, Seaborn   Data visualization,
+  Pickle                Saving model objects.
 
 ## Project Methodology
 
