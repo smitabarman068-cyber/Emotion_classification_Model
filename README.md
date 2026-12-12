@@ -2,7 +2,7 @@
 
 ## About the Project
 
-**Emotion Detection and Sentiment Analysis from Text** is a Python-based
+**Emotion Classification & Sentiment Analysis from Text** is a Python-based
 Natural Language Processing (NLP) project. It takes a text sentence as
 input and analyzes it in two ways:
 
